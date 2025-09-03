@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Login & Register</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+</head>
+
+<body class="bg-dark text-white">
+
+  <div class="container d-flex justify-content-center align-items-center vh-100">
+    <div class="card p-4 bg-secondary" style="min-width: 350px;">
+      <h2 class="text-center mb-4">Login</h2>
+
+      <!-- Login Form -->
+      <form action="/login" method="POST">
+        <div class="mb-3">
+          <label for="email" class="form-label">Email address</label>
+          <input type="email" class="form-control" id="email" name="email" required />
+        </div>
+
+        <div class="mb-3">
+          <label for="password" class="form-label">Password</label>
+          <input type="password" class="form-control" id="password" name="password" required />
+        </div>
+
+        <button type="submit" class="btn btn-warning w-100">Login</button>
+      </form>
+
+      <!-- Register Button -->
+      <div class="text-center mt-3">
+        <button class="btn btn-outline-light btn-sm" type="button" data-bs-toggle="collapse"
+          data-bs-target="#registerForm">
+          New User? Register
+        </button>
+      </div>
+
+      <!-- Register Form -->
+      <div class="collapse mt-3" id="registerForm">
+        <hr class="bg-white" />
+        <h4 class="text-center mb-3">Register</h4>
+        <form action="/register" method="POST" autocomplete="off">
+          <div class="mb-2">
+            <label for="firstname" class="form-label">fullname</label>
+            <input type="text" class="form-control" id="firstname" name="fullname" required />
+          </div>
+
+          <div class="mb-2">
+            <label for="fathername" class="form-label">Roll no.</label>
+            <input type="text" class="form-control" id="fathername" name="rollno" required />
+          </div>
+          <div class="mb-2">
+            <label for="class" class="form-label">Class</label>
+            <input type="text" class="form-control" id="class" name="class" required />
+          </div>
+          <div class="mb-2">
+            <label for="regemail" class="form-label">Email</label>
+            <input type="email" class="form-control" id="regemail" name="email" required />
+          </div>
+<div class="mb-2">
+            <label for="PhoneNO" class="form-label">PhoneNO</label>
+            <input type="number" class="form-control" id="regemail" name="phoneno" required />
+          </div>
+
+
+
+          <div class="mb-3">
+            <label for="regpassword" class="form-label">Password</label>
+            <input type="password" class="form-control" id="regpassword" name="password" required />
+          </div>
+
+          <button type="submit" class="btn btn-success w-100">Register</button>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+
+</html>

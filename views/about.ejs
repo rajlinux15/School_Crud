@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <%- include('partials/header') %>
+
+<section class="container py-5">
+  <h1 class="fw-bold mb-4 text-center">About Us</h1>
+
+  <div class="row align-items-center g-5">
+    <!-- Left column with image -->
+    <div class="col-md-6">
+      <img src="/images/about1.jpg" class="img-fluid rounded shadow" alt="School Image">
+    </div>
+
+    <!-- Right column with content -->
+    <div class="col-md-6">
+      <h3 class="fw-semibold">Welcome to Mount Carmel Public School</h3>
+      <p class="text-muted">We are a premier educational institution dedicated to providing quality education with a holistic approach. Since our establishment, we’ve focused on academic excellence, character development, and community values.</p>
+      <p class="text-muted">Our vision is to empower students with the skills and mindset needed to excel in a dynamic and changing world. With state-of-the-art infrastructure and a dedicated faculty, we create an environment where every student can thrive.</p>
+      <a href="/contact" class="btn btn-warning mt-3">Contact Us</a>
+    </div>
+  </div>
+
+  <hr class="my-5">
+
+  <div class="row text-center">
+    <div class="col-md-4">
+      <i class="bi bi-book-half display-5 text-primary"></i>
+      <h5 class="fw-semibold mt-2">Academic Excellence</h5>
+      <p class="text-muted">We foster a learning environment that nurtures curiosity, critical thinking, and creativity.</p>
+    </div>
+    <div class="col-md-4">
+      <i class="bi bi-people-fill display-5 text-success"></i>
+      <h5 class="fw-semibold mt-2">Character Building</h5>
+      <p class="text-muted">Integrity, respect, and responsibility are the foundation of our community values.</p>
+    </div>
+    <div class="col-md-4">
+      <i class="bi bi-globe2 display-5 text-info"></i>
+      <h5 class="fw-semibold mt-2">Global Outlook</h5>
+      <p class="text-muted">We prepare students to be global citizens ready to lead and serve across borders.</p>
+    </div>
+  </div>
+</section>
+
+<%- include('partials/footer') %>
+   
+    
+</body>
+</html>

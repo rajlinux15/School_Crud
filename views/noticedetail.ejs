@@ -1,0 +1,29 @@
+<%- include('partials/header') %>
+
+<div class="container py-5">
+  <% if (notice) { %>
+    <div class="row justify-content-center">
+      <div class="col-lg-10">
+        <h1 class="fw-bold mb-3 text-center text-capitalize"><%= notice.title %></h1>
+
+        <p class="text-muted mb-4">
+          Posted on: <%= new Date(notice.date).toLocaleDateString('en-GB', { day: '2-digit', month: 'long', year: 'numeric' }) %>
+        </p>
+
+        <img src="/<%= notice.noticeimg %>" class="img-fluid rounded-3 shadow-sm mb-4 w-75" alt="<%= notice.title %>">
+
+        <div class="fs-5">
+          <p><%= notice.detail %></p>
+        </div>
+      </div>
+    </div>
+  <% } else { %>
+    <div class="text-center">
+      <h2>Notice Not Found</h2>
+      <p>The notice you are looking for does not exist.</p>
+      <a href="/notices" class="btn btn-primary">Back to All Notices</a>
+    </div>
+  <% } %>
+</div>
+
+<%- include('partials/footer') %>

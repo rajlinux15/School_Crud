@@ -1,0 +1,65 @@
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+<style>
+.btn:hover {
+  transform: scale(1.05);
+  transition: 0.2s ease-in-out;
+}
+</style>
+<%- include('header') %>
+
+<div class="d-flex">
+  <%- include('sidebar') %>
+
+  <div class="container-fluid p-4" style="width: 100%;">
+    <h3 class="mb-4 fw-bold text-center">Contact Form Submissions</h3>
+
+<% if(condata.length>0) {%>
+    <div class="table-responsive">
+      <table class="table table-bordered table-hover align-middle">
+        <thead class="table-dark text-center">
+          <tr>
+            <th>#</th>
+            <th>Name</th>
+            <th>Email</th>
+            <th>Subject</th>
+            <th>Message</th>
+            <th>Date Submitted</th>
+            <th>Actions</th>
+          </tr>
+        </thead>
+        <tbody class="text-center">
+          <% for(var i=0; i<condata.length; i++){ %>
+          <tr>
+            <td><%= [i]%></td>
+            <td><%= condata[i].yourname%></td></td>
+            <td><%= condata[i].email%></td></td>
+            <td><%= condata[i].subject%></td>
+            <td><%= condata[i].message%></td>
+            <td>2025-07-16</td>
+            <td>
+              <!-- <button class="btn btn-sm btn-primary me-2" title="Reply">
+                <i class="fas fa-reply"></i>
+              </button> -->
+              <button class="btn btn-sm btn-danger" title="Delete"><a href="/delete_2/<%=condata[i].id %>">
+                <i class="fas fa-trash-alt" ></i></a>
+              </button>
+            </td>
+          </tr>
+          <% } %>
+          <!-- Add more frontend sample rows if needed -->
+        </tbody>
+      </table>
+      
+    </div>
+    <% } else { %>
+      no record found
+    <% } %>
+    <div class="text-end mt-2">
+  <button type="button" class="btn btn-success">
+    <i class="bi bi-save me-2"></i>Save
+  </button>
+</div>
+  </div>
+</div>
+
+

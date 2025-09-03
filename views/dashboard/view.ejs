@@ -1,0 +1,109 @@
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+<style>
+  
+  .table tbody tr:hover {
+    background-color: #f1f1f1;
+    transition: background-color 0.2s ease;
+  }
+
+  .btn i {
+    transition: transform 0.2s ease;
+  }
+
+  .btn:hover i {
+    transform: scale(1.2);
+  }
+</style>
+<%- include('header') %>
+
+<div class="d-flex">
+  <%- include('sidebar') %>
+
+  <div class="container-fluid p-4" style="width: 100%;">
+    <h3 class="mb-4 fw-bold text-center">Registered Students</h3>
+   
+
+    <!-- ADD THIS SECTION -->
+    <div class="text-end mb-3  d-flex justify-content-end gap-2 p-2">
+
+  <!-- Upload CSV -->
+  <form id="uploadForm" action="/upload-csv" method="POST" enctype="multipart/form-data">
+    <input type="file" id="csvFileInput" name="csvFile" accept=".csv" style="display: none;">
+    <button type="button" class="btn btn-info" id="uploadButton">
+      <i class="fas fa-file-upload me-2 "></i>Upload CSV
+    </button>
+  </form>
+
+  <!-- Download CSV -->
+  <a href="/download-csv" class="btn btn-success">
+    <i class="fas fa-download me-2 mb-0"></i>Download CSV
+  </a>
+
+</div>
+
+    <!-- END OF ADDED SECTION -->
+
+     <% if(regdata.length>0) {%>
+    <div class="table-responsive">
+      <table class="table table-bordered table-hover align-middle">
+        <thead class="table-dark text-center">
+          
+          <tr>
+            <th>#</th>
+            <th>Student Name</th>
+            <th>Roll Number</th>
+            <th>Class</th>
+            <th>Email</th>
+            <th>Phone</th>
+            <th>Password</th>
+            <th>Actions</th>
+          </tr>
+        </thead>
+        <tbody class="text-center">
+          <% for(var i=0; i<regdata.length; i++){ %>
+          <tr>
+            <td><%= [i]%></td>
+            <td><%= regdata[i].fullname%></td>
+            <td><%= regdata[i].rollno%></td>
+            <td><%= regdata[i].class%></td>
+            <td><%= regdata[i].email%></td>
+            <td><%= regdata[i].phoneno%></td>
+            <td><%= regdata[i].password%></td>
+            <td>
+              <button class="btn btn-sm btn-primary me-2" title="Edit"><a href="/edit/<%=regdata[i]._id%>">
+                <i class="fas fa-edit"></i></a>
+              </button>
+              <button class="btn btn-sm btn-danger" title="Delete"><a href="/delete/<%= regdata[i]._id %>">
+                <i class="fas fa-trash-alt" ></i></a>
+              </button>
+            </td>
+          </tr>
+          <% } %>
+          <!-- You can add more dummy rows here -->
+        </tbody>
+      </table>
+      </div>
+      <% } else { %>
+      no record found
+    <% } %>
+<div class="text-end mt-2">
+  <button type="button" class="btn btn-success">
+    <i class="bi bi-save me-2"></i>Save
+  </button>
+</div>
+    </div>
+  </div>
+<script>
+  document.getElementById('uploadButton').addEventListener('click', () => {
+    document.getElementById('csvFileInput').click();
+  });
+
+  document.getElementById('csvFileInput').addEventListener('change', () => {
+    if (document.getElementById('csvFileInput').files.length > 0) {
+      document.getElementById('uploadForm').submit();
+    }
+  });
+</script>
+
+
+

@@ -1,0 +1,53 @@
+<%- include('header') %>
+
+<div class="container-fluid">
+  <div class="row">
+    <!-- Sidebar -->
+    <div class="col-md-3 col-lg-2 p-0">
+      <%- include('sidebar') %>
+    </div>
+
+    <!-- Main Content -->
+    <div class="col-md-9 col-lg-10 p-4 dashboard-content-bg">
+      <h2 class="mb-4">Upload Student Result</h2>
+
+      <form action="/submit-result" method="POST" enctype="multipart/form-data">
+        <!-- Student Name -->
+        <div class="mb-3">
+          <label for="studentName" class="form-label">Student Name</label>
+          <input type="text" class="form-control" id="studentName" name="studentName" required>
+        </div>
+
+        <!-- Roll Number -->
+        <div class="mb-3">
+          <label for="rollNumber" class="form-label">Roll Number</label>
+          <input type="text" class="form-control" id="rollNumber" name="rollNumber" required>
+        </div>
+
+        <!-- Class -->
+        <div class="mb-3">
+          <label for="class" class="form-label">Class</label>
+          <select class="form-select" id="class" name="class" required>
+            <option selected disabled>Select Class</option>
+            <option value="5">5</option>
+            <option value="6">6</option>
+            <option value="7">7</option>
+            <option value="8">8</option>
+            <option value="9">9</option>
+            <!-- Add more as needed -->
+          </select>
+        </div>
+
+        <!-- Upload Result File -->
+        <div class="mb-3">
+          <label for="resultFile" class="form-label">Upload Result File (PDF/Image)</label>
+          <input type="file" class="form-control" id="resultFile" name="resultFile" accept="application/pdf,image/*" required>
+        </div>
+
+        <!-- Submit Button -->
+        <button type="submit" class="btn btn-primary">Upload Result</button>
+      </form>
+    </div>
+  </div>
+</div>
+

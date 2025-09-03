@@ -1,0 +1,91 @@
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+<link href="https://cdn.datatables.net/1.13.7/css/dataTables.bootstrap5.min.css" rel="stylesheet">
+
+<style>
+  .table tbody tr:hover {
+    background-color: #f1f1f1;
+    transition: background-color 0.2s ease;
+  }
+  .btn i {
+    transition: transform 0.2s ease;
+  }
+  .btn:hover i {
+    transform: scale(1.2);
+  }
+</style>
+
+<%- include('header') %>
+
+<div class="d-flex">
+  <%- include('sidebar') %>
+
+  <div class="container-fluid p-4" style="width: 100%;">
+    <h3 class="mb-4 fw-bold text-center">View Assignments</h3>
+
+    <% if(conassi.length > 0) { %>
+    <div class="table-responsive">
+      <table id="assiTable" class="table table-bordered table-hover align-middle">
+        <thead class="table-dark text-center">
+          <tr>
+            <th>#</th>
+            <th>Subject</th>
+            <th>Title</th>
+            <th>Class</th>
+            <th>Due Date</th>
+            <th>Description</th>
+            <th>File</th>
+            <th>Actions</th>
+          </tr>
+        </thead>
+        <tbody class="text-center">
+          <% for(var i=0; i<conassi.length; i++){ %>
+          <tr>
+            <td><%= i+1 %></td>
+            <td><%= conassi[i].subject %></td>
+            <td><%= conassi[i].title %></td>
+            <td><%= conassi[i].class %></td>
+            <td><%= conassi[i].dueDate %></td>
+            <td><%= conassi[i].description %></td>
+            <td>
+              <% if(conassi[i].img) { %>
+                <a href="<%= conassi[i].img %>" target="_blank">
+                  <img src="<%= conassi[i].img %>" alt="file" height="80px">
+                </a>
+              <% } else { %>
+                <span class="text-muted">No File</span>
+              <% } %>
+            </td>
+            <td>
+              <a href="/edit-assi/<%= conassi[i]._id %>" class="btn btn-sm btn-info me-2" title="Edit">
+                <i class="fas fa-edit"></i>
+              </a>
+              <a href="/delete-assi/<%= conassi[i]._id %>" class="btn btn-sm btn-danger" title="Delete">
+                <i class="fas fa-trash-alt"></i>
+              </a>
+            </td>
+          </tr>
+          <% } %>
+        </tbody>
+      </table>
+    </div>
+    <% } else { %>
+      <p class="text-center text-muted">No record found</p>
+    <% } %>
+  </div>
+</div>
+
+<!-- jQuery + DataTables -->
+<script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+<script src="https://cdn.datatables.net/1.13.7/js/jquery.dataTables.min.js"></script>
+<script src="https://cdn.datatables.net/1.13.7/js/dataTables.bootstrap5.min.js"></script>
+
+<script>
+  new DataTable('#assiTable', {
+    pageLength: 5,      // show 5 per page
+    lengthChange: false, // hide "Show entries" dropdown
+    searching: true,     // enable search
+    ordering: true,      // enable sorting
+    paging: true         // enable pagination
+  });
+</script>
+

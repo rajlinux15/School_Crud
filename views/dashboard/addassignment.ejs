@@ -1,0 +1,101 @@
+<%- include('header') %>
+<head>
+  <style>
+    .sidebar{
+      min-height: 120vh !important;
+    }
+  </style>
+</head>
+
+<div class="container-fluid">
+  <div class="row">
+    
+    <!-- Sidebar (left) -->
+    <div class="col-md-3 col-lg-2 p-0">
+      <%- include('sidebar') %>
+    </div>
+
+    <!-- Main Content (right) -->
+    <div class="col-md-9 col-lg-10 p-4 dashboard-content-bg">
+      <h2 class="mb-4">Add New Assignment</h2>
+
+      <form action="/addassignment" method="POST" enctype="multipart/form-data" >
+        <!-- Subject -->
+        <div class="mb-3">
+          <label for="subject" class="form-label">Subject</label>
+          <input type="text" class="form-control" name="subject" id="subject" required>
+        </div>
+
+        <!-- Title -->
+        <div class="mb-3">
+          <label for="title" class="form-label">Assignment Title</label>
+          <input type="text" class="form-control" name="title" id="title" required>
+        </div>
+        <!-- class -->
+       <div class="mb-3">
+  <label for="class" class="form-label">Class</label>
+  <select class="form-select" id="class" required onchange="updateSections()">
+    <option selected disabled>Select Class</option>
+    <option value="6">6</option>
+    <option value="7">7</option>
+    <option value="8">8</option>
+    <option value="9">9</option>
+  </select>
+</div>
+
+<div class="mb-3">
+  <label for="section" class="form-label">Section</label>
+  <select class="form-select" id="section" name="class" required>
+    <option selected disabled>Select Section</option>
+  </select>
+</div>
+
+        <!-- Due Date -->
+        <div class="mb-3">
+          <label for="dueDate" class="form-label">Due Date</label>
+          <input type="date" class="form-control" name="dueDate" id="dueDate" required>
+        </div>
+
+        <!-- Description -->
+        <div class="mb-3">
+          <label for="description" class="form-label">Description</label>
+          <textarea class="form-control" name="description" id="description" rows="4"></textarea>
+        </div>
+
+        <!-- Upload File -->
+        <div class="mb-3">
+          <label for="file" class="form-label">Upload Assignment File</label>
+          <input type="file" class="form-control" name="img" id="file" >
+        </div>
+
+        <!-- Submit Button -->
+        <button type="submit" class="btn btn-primary">Submit Assignment</button>
+      </form>
+
+    </div>
+  </div>
+</div>
+<script>
+  function updateSections() {
+    const classSelect = document.getElementById("class");
+    const sectionSelect = document.getElementById("section");
+    const selectedClass = classSelect.value;
+
+    // Define sections for each class
+    const sections = ["A", "B", "C"];
+
+    // Clear previous options
+    sectionSelect.innerHTML = '<option selected disabled>Select Section</option>';
+
+    // Add new options
+    sections.forEach(section => {
+      const option = document.createElement("option");
+      option.value = selectedClass + section;
+      option.text = selectedClass + section;
+      sectionSelect.appendChild(option);
+    });
+  }
+</script>
+
+
+

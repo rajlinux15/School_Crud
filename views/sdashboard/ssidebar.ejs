@@ -1,0 +1,43 @@
+<style>
+  .nav-link {
+    padding: 10px 15px;
+    border-radius: 8px;
+    transition: background-color 0.3s, color 0.3s;
+  }
+  .nav-link:hover {
+    background-color: #343a40;
+    color: #ffc107 !important;
+  }
+  .nav-link i {
+    font-size: 1.2rem;
+  }
+</style>
+
+<div class="d-flex flex-column flex-shrink-0 p-3 text-white" style="width: 250px; min-height: 100vh; background: #1e1e2f;">
+  <a href="/student/dashboard" class="d-flex align-items-center mb-4 text-white text-decoration-none">
+    <span class="fs-4 fw-bold"><i class="bi bi-person-badge me-2"></i>Student Panel</span>
+  </a>
+  <hr class="text-secondary">
+  <ul class="nav nav-pills flex-column gap-2">
+    <li class="nav-item">
+      <a href="/view-assignments" class="nav-link text-white d-flex align-items-center">
+        <i class="bi bi-book me-2"></i> View Assignments
+      </a>
+    </li>
+    <li class="nav-item">
+      <a href="/student/viewnotices" class="nav-link text-white d-flex align-items-center">
+        <i class="bi bi-megaphone-fill me-2"></i> View Notices
+      </a>
+    </li>
+    <li class="nav-item">
+      <a href="/student/viewresults" class="nav-link text-white d-flex align-items-center">
+        <i class="bi bi-bar-chart-fill me-2"></i> View Results
+      </a>
+    </li>
+    <li class="nav-item">
+      <a href="/student/profile" class="nav-link text-white d-flex align-items-center">
+        <i class="bi bi-person-lines-fill me-2"></i> Profile
+      </a>
+    </li>
+  </ul>
+</div>
